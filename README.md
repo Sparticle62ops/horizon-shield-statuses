@@ -18,7 +18,7 @@ comes back.
 
 The state logic (config, per-player shield-cooldown tracker, tint and
 interpolation math, shown-players gating) lives in
-mixins/shield_statuses/runtime.rs. The cooldown facts arrive through the
+src/runtime.rs. The cooldown facts arrive through the
 client packet hook (API 408, read-only clientbound play packets), which hears
 the shield cooldown reports the server sends this client.
 
@@ -28,8 +28,9 @@ the shield cooldown reports the server sends this client.
   renderer with a tinted model submit (PlayerItemInHandLayer + shield
   renderer redirect). Horizon's client mod API has no held-item render hook
   (native_mob_submit covers mobs, native_render_item_in_frame covers item
-  frames only), so the tint cannot reach the shield model yet. The logic is
-  complete and ready to drive it the day the surface lands.
+  frames only), so the tint cannot reach the shield model yet: the packet feed is
+  not registered and nothing renders it. The logic is complete and
+  ready to drive it the day the surface lands.
 - Other players' shield states: upstream's other-player feature is
   server-assisted through its WalksyLib payload. Horizon has no equivalent
   surface; the tracker here keys on what the client itself hears.
